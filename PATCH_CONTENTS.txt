@@ -1,0 +1,37 @@
+TASEETY Finance Module Patch
+
+Files included:
+- API_ROUTE_INVENTORY.md
+- FINANCE_MODULE_INSTALL.md
+- drizzle/school/0009_finance_module.sql
+- drizzle/school/meta/0009_snapshot.json
+- drizzle/school/meta/_journal.json
+- src/app/api/finance/accounts/route.ts
+- src/app/api/finance/audit/route.ts
+- src/app/api/finance/cashbook/route.ts
+- src/app/api/finance/fees/route.ts
+- src/app/api/finance/payments/route.ts
+- src/app/api/finance/payroll/route.ts
+- src/app/api/finance/route.ts
+- src/app/api/finance/settings/route.ts
+- src/app/api/settings/users/[id]/route.ts
+- src/app/api/settings/users/route.ts
+- src/app/api/staff/route.ts
+- src/app/dashboard/page.tsx
+- src/app/dashboard/profile/page.tsx
+- src/app/finance/cashbook/page.tsx
+- src/app/finance/fees/page.tsx
+- src/app/finance/page.tsx
+- src/app/finance/payroll/page.tsx
+- src/app/finance/settings/page.tsx
+- src/app/layout.tsx
+- src/app/settings/users/new/page.tsx
+- src/auth/account-provisioning.ts
+- src/auth/permissions.ts
+- src/auth/role-assignment.ts
+- src/components/dashboard/Sidebar.tsx
+- src/components/finance/FinanceManager.tsx
+- src/components/settings/ManageUserForm.tsx
+- src/db/schema.ts
+- src/lib/finance-server.ts
+- src/lib/role-routing.ts
