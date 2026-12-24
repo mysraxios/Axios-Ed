@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1790342816947,
+      "tag": "0000_loving_viper",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1790454937875,
+      "tag": "0001_dark_tarot",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1790700534298,
+      "tag": "0002_cool_wallow",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1790944741857,
+      "tag": "0003_clumsy_darkstar",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1791211430801,
+      "tag": "0004_curious_meggan",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1791546518924,
+      "tag": "0005_add_school_certificates",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1793210000000,
+      "tag": "0006_normalize_final_exam_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1793211000000,
+      "tag": "0007_grade_integrity_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1794394527766,
+      "tag": "0008_clumsy_synch",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796131200000,
+      "tag": "0009_finance_module",
+      "breakpoints": true
+    }
+  ]
+}

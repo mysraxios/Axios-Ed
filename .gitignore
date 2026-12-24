@@ -1,0 +1,46 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+*.log
+tests/performance/.full-academic-year-*.local.json
+tests/performance/.full-academic-year-*.local.json.tmp
+databases/*.db
+databases/*.db-*
+central.db
+central.db-*
+.DS_Store
+
+tsconfig.tsbuildinfo
+
+# Local backup files and uploaded assets
+backups/
+public/uploads/
+
+# Rust and Tauri build artifacts
+/src-tauri/target/
+
+# Generated build outputs and Windows distributions
+.next*/
+dist/
+
+.hallmark/salt
+
+# Local configuration and debug files
+server-settings.json
+installer-debug-*.txt
+
+# Generated test artifacts
+performance-results/
+
+# Duplicate source snapshot
+/scripts/src/
+/scripts/tsconfig.json
+
+# Backup and accidental archives
+*.bak
+src/app/api/timetable/sessions/[sessionId]/student-attendance/route.zip
+
+src/app/api/timetable/sessions/*/student-attendance/route.zip
