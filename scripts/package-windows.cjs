@@ -127,6 +127,9 @@ if (fs.existsSync(publicSource)) {
 copyFileIfPresent(path.join(projectRoot, 'drizzle', 'central'), path.join(appStandalone, 'drizzle', 'central'), true)
 copyFileIfPresent(path.join(projectRoot, 'drizzle', 'school'), path.join(appStandalone, 'drizzle', 'school'), true)
 copyFileIfPresent(path.join(projectRoot, 'scripts', 'migrate-central.cjs'), path.join(appStandalone, 'scripts', 'migrate-central.cjs'), true)
+// Disaster recovery command and the module it shares with the restore API.
+copyFileIfPresent(path.join(projectRoot, 'scripts', 'restore-school.cjs'), path.join(appStandalone, 'scripts', 'restore-school.cjs'), true)
+copyFileIfPresent(path.join(projectRoot, 'src', 'backup', 'restore-core.cjs'), path.join(appStandalone, 'src', 'backup', 'restore-core.cjs'), true)
 
 // Maintenance scripts run outside Next's traced server graph, so include
 // their runtime packages explicitly.

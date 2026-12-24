@@ -22,6 +22,7 @@ import {
   verifySchoolBackup,
 } from "./verifier"
 import { sha256Directory } from "./file-integrity"
+import { writeIdentity } from "./identity"
 
 const APP_VERSION = "1.0.0"
 
@@ -265,13 +266,14 @@ export async function createSchoolBackup({
       temporaryFilesDirectory,
     )
     const filesSha256 = filesIncluded ? await sha256Directory(temporaryFilesDirectory) : undefined
+    const identity = await writeIdentity(temporaryDirectory, schoolId, databaseSha256)
 
     // --------------------------------------------------
     // 7. Build manifest
     // --------------------------------------------------
 
     const manifest: BackupManifest = {
-      backupVersion: 1,
+      backupVersion: 2,
 
       format:
         "school-management-backup",
@@ -297,12 +299,14 @@ export async function createSchoolBackup({
       contents: {
         database: true,
         files: filesIncluded,
+        identity: true,
       },
 
       integrity: {
         algorithm: "sha256",
         databaseSha256,
         ...(filesSha256 ? { filesSha256 } : {}),
+        ...identity,
       },
     }
 
@@ -370,6 +374,11 @@ export async function createSchoolBackup({
     await fs.rename(
       temporaryDatabasePath,
       finalDatabasePath,
+    )
+
+    await fs.rename(
+      path.join(temporaryDirectory, "identity.json"),
+      path.join(finalDirectory, "identity.json"),
     )
 
     if (filesIncluded) {
@@ -542,9 +551,10 @@ export async function createEmergencySchoolBackup({
       )
     const filesIncluded = await copyDirectoryIfExists(getSchoolUploadsDirectory(schoolId), filesDirectory)
     const filesSha256 = filesIncluded ? await sha256Directory(filesDirectory) : undefined
+    const identity = await writeIdentity(backupDirectory, schoolId, databaseSha256)
 
     const manifest: BackupManifest = {
-      backupVersion: 1,
+      backupVersion: 2,
       format:
         "school-management-backup",
       appVersion:
@@ -563,11 +573,13 @@ export async function createEmergencySchoolBackup({
       contents: {
         database: true,
         files: filesIncluded,
+        identity: true,
       },
       integrity: {
         algorithm: "sha256",
         databaseSha256,
         ...(filesSha256 ? { filesSha256 } : {}),
+        ...identity,
       },
     }
 

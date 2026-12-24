@@ -4,7 +4,7 @@ export type BackupDatabaseProvider = "sqlite"
 
 
 export type BackupManifest = {
-  backupVersion: 1
+  backupVersion: 1 | 2
   format: "school-management-backup"
   appVersion: string
   createdAt: string
@@ -26,12 +26,15 @@ export type BackupManifest = {
   contents: {
     database: true
     files: boolean
+    identity?: boolean
   }
 
   integrity: {
     algorithm: "sha256"
     databaseSha256: string
     filesSha256?: string
+    identitySha256?: string
+    identityHmac?: string
   }
 }
 

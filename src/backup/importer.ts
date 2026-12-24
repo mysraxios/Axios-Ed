@@ -27,7 +27,7 @@ function isSafeArchivePath(entryName: string) {
 
 function isAllowedEntry(entryName: string) {
   const normalized = entryName.replaceAll("\\", "/")
-  return REQUIRED_ENTRIES.includes(normalized) || /^files\/schools\/[1-9]\d*\//.test(normalized)
+  return REQUIRED_ENTRIES.includes(normalized) || normalized === "identity.json" || /^files\/schools\/[1-9]\d*\//.test(normalized)
 }
 export async function importBackupArchive({
   archivePath,

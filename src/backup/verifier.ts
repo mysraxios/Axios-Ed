@@ -8,6 +8,7 @@ import type {
   BackupManifest,
 } from "./types"
 import { sha256Directory } from "./file-integrity"
+import { sha256, validateIdentity } from "./restore-core.cjs"
 
 export type BackupVerificationResult = {
   valid: boolean
@@ -92,7 +93,7 @@ function isBackupManifest(
     value as Record<string, unknown>
 
   if (
-    manifest.backupVersion !== 1 ||
+    (manifest.backupVersion !== 1 && manifest.backupVersion !== 2) ||
     manifest.format !==
       "school-management-backup" ||
     typeof manifest.appVersion !==
@@ -217,6 +218,9 @@ function isBackupManifest(
   ) return false
 
   if (contentsData.files === true && typeof integrityData.filesSha256 !== "string") return false
+  // Version 2 always carries the school accounts.
+  if (manifest.backupVersion === 2 && (contentsData.identity !== true || typeof integrityData.identitySha256 !== "string")) return false
+  if (manifest.backupVersion === 1 && contentsData.identity !== undefined) return false
 
   return true
 }
@@ -369,6 +373,14 @@ export async function verifySchoolBackup(
       checks.files = true
     } else {
       checks.files = true
+    }
+
+    if (manifest.contents.identity) {
+      const content = await fs.readFile(path.join(backupDirectory, "identity.json"), "utf8")
+      if (sha256(content) !== manifest.integrity.identitySha256) {
+        throw new Error("Backup account data checksum does not match the manifest")
+      }
+      validateIdentity(JSON.parse(content), manifest.school.id)
     }
 
     return {

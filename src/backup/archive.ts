@@ -29,7 +29,7 @@ export async function createBackupArchive({
   await fs.access(
     databasePath,
   )
-  const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8")) as { contents?: { files?: boolean } }
+  const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8")) as { contents?: { files?: boolean; identity?: boolean } }
 
   await fs.mkdir(
     path.dirname(destinationPath),
@@ -50,6 +50,10 @@ export async function createBackupArchive({
     databasePath,
     "database/school.db",
   )
+
+  if (manifest.contents?.identity) {
+    zip.addFile(path.join(backupDirectory, "identity.json"), "identity.json")
+  }
 
   if (manifest.contents?.files) {
     const filesRoot = path.join(backupDirectory, "files")
